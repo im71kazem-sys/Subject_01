@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز البحوث والتوثيق - نظام إدارة رؤوس الموضوعات العربية</title>
+    <!-- Importing the Premium Amiri Font from Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+   
+    <style>
+        :root {
+            --primary-color: #1c2833;    /* Deep Charcoal */
+            --gold-color: #c5a059;       /* Luxurious Muted Gold */
+            --gold-hover: #b38f46;      /* Darker Gold */
+            --bg-color: #fcfbfa;         /* Warm Ivory Paper */
+            --card-bg: #ffffff;          /* Pure White Containers */
+            --text-main: #2c3e50;        /* Elegant Dark Blue-Gray */
+            --border-color: #e5e0d8;     /* Soft Warm Gray Border */
+            --success-color: #27ae60;    /* Emerald Green for Save Status */
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            font-size: 19px;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-bottom: 4px solid var(--gold-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 18px;
+            color: var(--gold-color);
+        }
+
+        main {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Search Box Layout */
+        .search-box {
+            background: #f4f1ea;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box label {
+            font-weight: bold;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: 'Amiri', serif;
+            font-size: 18px;
+        }
+
+        /* Two-Column Workspace Layout */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--gold-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .archive-vault {
+            background: #fdfcfb;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 24px;
+            border-bottom: 1px dashed var(--gold-color);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .controls-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        select, .input-term {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: 'Amiri', serif;
+            font-size: 18px;
+            background: white;
+        }
+
+        .input-term { flex: 1; min-width: 200px; }
+
+        button {
+            padding: 10px 20px;
+            font-family: 'Amiri', serif;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: var(--gold-color);
+            color: var(--primary-color);
+            cursor: pointer;
+            border: 1px solid var(--gold-color);
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background-color: var(--gold-hover);
+            color: white;
+        }
+
+        .btn-blue {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            width: 100%;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .btn-blue:hover { background-color: #2c3e50; }
+       
+        .btn-danger { background-color: #ecf0f1; color: #c0392b; border-color: #bdc3c7; }
+        .btn-danger:hover { background-color: #e74c3c; color: white; border-color: #e74c3c; }
+       
+        /* Tree Layout Styles */
+        .tree-container {
+            border-right: 2px solid var(--gold-color);
+            padding-right: 20px;
+            margin-top: 15px;
+        }
+
+        ul { list-style-type: none; padding-right: 25px; margin: 5px 0; }
+        li { margin: 12px 0; position: relative; }
+       
+        .term-node {
+            display: inline-flex;
+            align-items: center;
+            background: #fbfbf9;
+            padding: 6px 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+       
+        .term-node:hover {
+            border-color: var(--gold-color);
+            background: #fefdfb;
+        }
+
+        .highlight {
+            background-color: #f7dc6f !important;
+            border-color: var(--gold-hover) !important;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: inline-flex;
+            gap: 8px;
+            margin-right: 15px;
+            font-size: 15px;
+        }
+        .actions span { cursor: pointer; color: #2980b9; }
+        .actions span:hover { text-decoration: underline; }
+        .actions span.delete { color: #c0392b; }
+
+        /* Status & Counter Badges */
+        .status-badge {
+            font-size: 14px;
+            background: #e8f8f5;
+            color: var(--success-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid #a3e4d7;
+        }
+
+        .stat-item {
+            background: #f4f6f7;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border: 1px solid #e5e7e9;
+            font-size: 17px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .stat-item strong { color: var(--primary-color); }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--primary-color);
+            color: #95a5a6;
+            margin-top: 60px;
+            font-size: 16px;
+            border-top: 4px solid var(--gold-color);
+        }
+        footer p { margin: 0; color: #ffffff; }
+        footer span { color: var(--gold-color); font-weight: bold; }
+       
+        .hidden-input { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>بوابة الفهرسة والمكنز المعرفي الرقمي</h1>
+    <p>لوحة التحكم الفهرسي والبحث الحر المتقدم للمكتبات والمراكز الثقافية</p>
+</header>
+
+<main>
+    <!-- محرك البحث الحر المتطور للغة العربية -->
+    <div class="search-box">
+        <label for="treeSearch">🔍 نظام البحث الحر الشامل:</label>
+        <input type="text" id="treeSearch" placeholder="ابحث هنا عن العلوم والفروع (يتجاهل الفروق بين الهمزات، التاء المربوطة، والألف المقصورة)..." oninput="searchTree()">
+    </div>
+
+    <div class="workspace-grid">
+        <!-- الحقل الأيمن: شجرة الإدارة التفاعلية للعلوم -->
+        <div class="main-workspace">
+            <div class="section-box">
+                <h3>
+                    أدوات البناء والتحكم الهيكلي
+                    <span class="status-badge" id="saveStatus">✓ النظام محمي ومحفوظ تلقائياً</span>
+                </h3>
+                <div class="controls-grid">
+                    <select id="parentSelect">
+                        <option value="root">علم جديد (مستوى رئيسي)</option>
+                    </select>
+                    <input type="text" id="termInput" class="input-term" placeholder="أدخل اسم العلم أو الفرع الجديد...">
+                    <button onclick="addNode()">إدراج في الهيكل</button>
+                    <button class="btn-danger" onclick="resetData()">إعادة تعيين الافتراضي</button>
+                </div>
+            </div>
+
+            <div class="section-box" style="background: white;">
+                <h3>المخطط الشجري المصنف لرؤوس الموضوعات الحالي:</h3>
+                <div class="tree-container">
+                    <ul id="taxonomyTree"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- الحقل الأيسر: صندوق المحفوظات الدائم (Archive Vault) -->
+        <div class="sidebar-workspace">
+            <div class="section-box archive-vault">
+                <h3>📦 صندوق المحفوظات الرقمي</h3>
+                <p style="font-size: 16px; color: #7f8c8d; margin-top: -10px; margin-bottom: 20px;">
+                    يرصد هذا القسم كافة البيانات المحفوظة ذاتياً داخل الذاكرة الدائمة للموقع لمنع تداخل أو اختفاء العلوم.
+                </p>
+               
+                <!-- إحصائيات المخزن الحية -->
+                <div class="stat-item">
+                    <span>إجمالي المصطلحات والعلوم:</span>
+                    <strong id="totalTermsCount">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>العلوم الرئيسية (الجذور):</span>
+                    <strong id="rootTermsCount">0</strong>
+                </div>
+
+                <hr style="border: 0; border-top: 1px double var(--border-color); margin: 20px 0;">
+               
+                <h4 style="margin-top: 0; color: var(--primary-color);">نسخ احتياطي خارجي:</h4>
+                <button class="btn-blue" onclick="exportToExcel()">📥 تصدير سجل أكسل (CSV)</button>
+                <button class="btn-blue" onclick="exportToNotepad()">📥 حفظ نسخة نوت باد (TXT)</button>
+               
+                <button style="width: 100%; background: #f4f1ea; color: #34495e; border-color: #cbd5e1;" onclick="document.getElementById('importFile').click()">📤 دمج / استيراد ملف خارجي</button>
+                <input type="file" id="importFile" class="hidden-input" accept=".csv, .txt" onchange="importFromFile(event)">
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>جميع الحقوق الفكرية والتقنية محفوظة © <span>عماد كاظم السعدي</span></p>
+    <div style="margin-top: 5px; font-size: 14px; color: #bdc3c7;">منصة التوثيق المعرفي الرقمي الموحد</div>
+</footer>
+
+<script>
+    // البيانات الافتراضية الأساسية
+    const defaultData = [
+        { id: "1", parent: "root", text: "اللغة العربية" },
+        { id: "2", parent: "1", text: "علم النحو" },
+        { id: "3", parent: "1", text: "غريب اللغة" },
+        { id: "4", parent: "root", text: "العلوم الإسلامية" },
+        { id: "5", parent: "4", text: "علم الحديث" },
+        { id: "6", parent: "4", text: "الفقه وأصوله" },
+        { id: "7", parent: "root", text: "الأدب العربي" },
+        { id: "8", parent: "7", text: "الشعر الجاهلي" },
+        { id: "9", parent: "7", text: "المختارات الأدبية والأمالي" }
+    ];
+
+    // استدعاء آمن ومستمر لقاعدة البيانات المحلية لمنع الاختفاء
+    let taxonomyData = JSON.parse(localStorage.getItem('arabicThesaurus')) || defaultData;
+
+    function generateUUID() {
+        return Math.random().toString(36).substr(2, 9);
+    }
+
+    // بناء الشجرة وتحديث المؤشرات والعدادات في صندوق المحفوظات
+    function renderTree() {
+        const treeContainer = document.getElementById('taxonomyTree');
+        const parentSelect = document.getElementById('parentSelect');
+       
+        treeContainer.innerHTML = '';
+        parentSelect.innerHTML = '<option value="root">علم جديد (مستوى رئيسي)</option>';
+
+        function buildBranch(parentId, element) {
+            const children = taxonomyData.filter(item => item.parent === parentId);
+            if (children.length === 0) return;
+
+            const ul = document.createElement('ul');
+            children.forEach(child => {
+                const li = document.createElement('li');
+               
+                const nodeSpan = document.createElement('span');
+                nodeSpan.className = 'term-node';
+                nodeSpan.textContent = child.text;
+                nodeSpan.setAttribute('data-id', child.id);
+
+                const actionsSpan = document.createElement('span');
+                actionsSpan.className = 'actions';
+               
+                const editBtn = document.createElement('span');
+                editBtn.textContent = '[تعديل]';
+                editBtn.onclick = () => editNode(child.id);
+
+                const deleteBtn = document.createElement('span');
+                deleteBtn.className = 'delete';
+                deleteBtn.textContent = '[حذف]';
+                deleteBtn.onclick = () => deleteNode(child.id);
+
+                actionsSpan.appendChild(editBtn);
+                actionsSpan.appendChild(deleteBtn);
+                li.appendChild(nodeSpan);
+                li.appendChild(actionsSpan);
+
+                const option = document.createElement('option');
+                option.value = child.id;
+                option.textContent = ← ${child.text};
+                parentSelect.appendChild(option);
+
+                buildBranch(child.id, li);
+                ul.appendChild(li);
+            });
+            element.appendChild(ul);
+        }
+
+        buildBranch('root', treeContainer);
+       
+        // حفظ التغييرات فوراً في التخزين الدائم للمتصفح
+        localStorage.setItem('arabicThesaurus', JSON.stringify(taxonomyData));
+       
+        // تحديث أرقام وإحصائيات صندوق المحفوظات مباشرة
+        updateArchiveVaultStats();
+    }
+
+    // حساب وعرض الإحصائيات في صندوق المحفوظات الجانبي
+    function updateArchiveVaultStats() {
+        document.getElementById('totalTermsCount').textContent = taxonomyData.length;
+        const rootSciencesCount = taxonomyData.filter(item => item.parent === 'root').length;
+        document.getElementById('rootTermsCount').textContent = rootSciencesCount;
+       
+        const status = document.getElementById('saveStatus');
+        status.textContent = "✓ تم الحفظ التلقائي في النظام";
+        setTimeout(() => {
+            status.textContent = "✓ النظام محمي ومحفوظ تلقائياً";
+        }, 2000);
+    }
+
+    function normalizeArabic(text) {
+        if (!text) return '';
+        return text
+            .trim()
+            .toLowerCase()
+            .replace(/[أإآا]/g, 'ا')
+            .replace(/[ىي]/g, 'ي')
+            .replace(/[ةه]/g, 'ه')
+            .replace(/[\u064B-\u0652]/g, '')
+            .replace(/[’'`"“”]/g, '');
+    }
+
+    function searchTree() {
+        const searchVal = normalizeArabic(document.getElementById('treeSearch').value);
+        const nodes = document.querySelectorAll('.term-node');
+       
+        nodes.forEach(node => {
+            const normalizedNodeText = normalizeArabic(node.textContent);
+            if (searchVal !== "" && normalizedNodeText.includes(searchVal)) {
+                node.classList.add('highlight');
+                let parentLi = node.closest('li').parentElement.closest('li');
+                while(parentLi) {
+                    parentLi.style.display = 'block';
+                    parentLi = parentLi.parentElement.closest('li');
+                }
+            } else {
+                node.classList.remove('highlight');
+            }
+        });
+    }
+
+    function addNode() {
+        const textInput = document.getElementById('termInput');
+        const parentSelect = document.getElementById('parentSelect');
+       
+        if (textInput.value.trim() === '') {
+            alert('الرجاء كتابة مسمى صحيح للمصطلح.');
+            return;
+        }
+
+        taxonomyData.push({
+            id: generateUUID(),
+            parent: parentSelect.value,
+            text: textInput.value.trim()
+        });
+        textInput.value = '';
+        renderTree();
+    }
+
+    function editNode(id) {
+        const node = taxonomyData.find(item => item.id === id);
+        if (!node) return;
+
+        const newText = prompt("تعديل المسمى المعتمد لرأس الموضوع:", node.text);
+        if (newText && newText.trim() !== '') {
+            node.text = newText.trim();
+            renderTree();
+        }
+    }
+
+    function deleteNode(id) {
+        if (confirm("تنبيه: سيتم إقصاء هذا الرأس وكافة الفروع التابعة له. هل تأذن بالاستمرار؟")) {
+            taxonomyData = taxonomyData.filter(item => item.id !== id && item.parent !== id);
+            renderTree();
+        }
+    }
+
+    function resetData() {
+        if (confirm("هل تود التخلي عن المخطط الحالي والعودة للهيكلة الأساسية المبدئية؟")) {
+            taxonomyData = defaultData;
+            renderTree();
+        }
+    }
+
+    function exportToExcel() {
+        let csvContent = "\uFEFF";
+        csvContent += "المعرف,المعرف الأب,رأس الموضوع المعتمَد\n";
+        taxonomyData.forEach(item => {
+            csvContent += "${item.id}","${item.parent}","${item.text}"\n;
+        });
+        downloadFile(csvContent, 'دليل_رؤوس_الموضوعات.csv', 'text/csv;charset=utf-8;');
+    }
+
+    function exportToNotepad() {
+        const textContent = JSON.stringify(taxonomyData, null, 4);
+        downloadFile(textContent, 'نسخة_المكنز_المعجمي.txt', 'text/plain;charset=utf-8;');
+    }
+
+    function downloadFile(content, fileName, contentType) {
+        const blob = new Blob([content], { type: contentType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // دالة استيراد ودمج ذكية: تمنع الاختفاء وتقوم بدمج العناصر الجديدة مع الحالية بشكل تراكمي
+    function importFromFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const content = e.target.result;
+            try {
+                if (file.name.endsWith('.txt')) {
+                    const parsedData = JSON.parse(content);
+                    if (Array.isArray(parsedData)) {
+                        // دمج البيانات المستوردة مع البيانات الحالية بدلاً من مسحها
+                        parsedData.forEach(newItem => {
+                            if (!taxonomyData.some(existingItem => existingItem.id === newItem.id)) {
+                                taxonomyData.push(newItem);
+                            }
+                        });
+                        alert('تم دمج واستيراد الملف النصي بنجاح وثُبتت بالمتصفح دون مسح السجل السابق.');
+                    } else { throw new Error(); }
+                } else if (file.name.endsWith('.csv')) {
+                    const lines = content.split('\n');
+                    let newItemsCount = 0;
+                   
+                    for (let i = 1; i < lines.length; i++) {
+                        if (lines[i].trim() === '') continue;
+                        const cells = lines[i].split(',').map(cell => cell.replace(/^"|"$/g, '').trim());
+                        if (cells.length >= 3) {
+                            const importedId = cells[0];
+                            // التحقق إذا كان المعرف موجود مسبقاً لتجنب التكرار وضياع الهيكلية
+                            if (!taxonomyData.some(item => item.id === importedId)) {
+                                taxonomyData.push({
+                                    id: importedId,
+                                    parent: cells[1],
+                                    text: cells[2]
+                                });
+                                newItemsCount++;
+                            }
+                        }
+                    }
+                    alert(تمت معالجة جدول أكسل. تم دمج وإضافة (${newItemsCount}) مصطلحات جديدة بنجاح.);
+                }
+                renderTree();
+            } catch (error) {
+                alert('خطأ: لم يتم التعرف على صياغة الملف. يرجى استخدام ملف تم تصديره عبر هذا النظام حصراً.');
+            }
+        };
+        reader.readAsText(file, 'UTF-8');
+        event.target.value = '';
+    }
+
+    // تشغيل النظام وعرض المحفوظات فوراً عند الفتح
+    renderTree();
+</script>
+
+</body>
+</html>
